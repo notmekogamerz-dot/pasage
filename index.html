@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Gift For You 🎁</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(160deg,#091c40,#263b73,#b17ba5);
+  color: white;
+  overflow-x: hidden;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+  z-index: 0;
+}
+
+@keyframes snowfall {
+  to { transform: translateY(110vh); }
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  color: #ffe3f1;
+  text-shadow: 0 0 15px pink;
+  font-size: clamp(25px,6vw,38px);
+}
+
+#santa {
+  font-size: 75px;
+  position: absolute;
+  top: 20%;
+  left: -180px;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+#santa.fly {
+  animation: santaFly 3s ease-in-out forwards;
+}
+
+@keyframes santaFly {
+  0% { left: -180px; transform: rotate(-10deg); }
+  65% { left: 65%; transform: rotate(5deg); }
+  100% { left: 65%; transform: rotate(0deg); }
+}
+
+.message {
+  font-size: 17px;
+  color: #ffe5f3;
+  margin: 12px;
+}
+
+#gift {
+  display: none;
+  margin-top: 30px;
+  font-size: 100px;
+  cursor: pointer;
+  position: relative;
+  animation: drop 1s cubic-bezier(.2,.8,.3,1.2);
+  filter: drop-shadow(0 0 18px pink);
+}
+
+@keyframes drop {
+  from { transform: translateY(-350px) rotate(20deg); }
+  to { transform: translateY(0) rotate(0); }
+}
+
+.tap {
+  color: #fff;
+  font-family: Arial,sans-serif;
+  font-weight: bold;
+  font-size: 17px;
+  letter-spacing: 2px;
+  animation: glow 1.2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px pink; }
+  to { text-shadow: 0 0 20px white,0 0 30px pink; }
+}
+
+#letter {
+  display: none;
+  max-width: 580px;
+  width: 95%;
+  background: #fff5fa;
+  color: #633b55;
+  border-radius: 22px;
+  padding: 28px 22px;
+  margin: 20px auto;
+  line-height: 1.9;
+  font-size: 16px;
+  box-shadow: 0 0 35px #ffb9e1;
+  animation: reveal 1.5s ease;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: scale(.5) rotate(-5deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+#letter h2 {
+  color: #d63384;
+}
+
+.signature {
+  color: #d63384;
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 12px 25px;
+  background: #e95c9c;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <h1>🎄 A Special Surprise 🎄</h1>
+
+  <p class="message" id="intro">
+    Someone special has a gift for you...
+  </p>
+
+  <div id="santa">🎅🛷</div>
+
+  <div id="gift" onclick="openGift()">
+    🎁
+    <div class="tap">TAP TO OPEN</div>
+  </div>
+
+  <div id="letter">
+
+    <h2>💌 A Letter For My Bestie</h2>
+
+    <div style="font-size:35px">🌷 💗 🌷</div>
+
+    Some people come into our lives and make everything
+    a little more beautiful, and you're one of those people.
+    You're not just my best friend, you're someone who makes
+    ordinary moments memorable.
+
+    Your craziness, your smile, your little talks, and even
+    your silly habits make you unique. Sometimes you annoy
+    me, sometimes you make me laugh, but honestly, life would
+    be a little less fun without you.
+
+    I'm genuinely lucky to have a person like you in my life.
+    Just stay the way you are, keep smiling, and never forget
+    how special you are. ❤️✨
+
+    <div class="signature">
+      Always stay happy! 💗
+      <br>
+      Your Best Friend ♾️
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+// Snowfall
+for(let i=0;i<45;i++){
+  let snow=document.createElement("div");
+  snow.className="snow";
+  snow.innerHTML="❄";
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.animationDuration=(4+Math.random()*7)+"s";
+  snow.style.animationDelay=Math.random()*8+"s";
+  snow.style.fontSize=(10+Math.random()*15)+"px";
+  document.body.appendChild(snow);
+}
+
+// Santa arrival
+setTimeout(()=>{
+  document.getElementById("santa").classList.add("fly");
+},1000);
+
+// Santa drops gift
+setTimeout(()=>{
+  document.getElementById("gift").style.display="block";
+  document.getElementById("intro").innerHTML=
+    "🎅 Santa has delivered something special for you!";
+},4000);
+
+// Gift opening
+function openGift(){
+
+  document.getElementById("gift").style.display="none";
+
+  document.getElementById("intro").innerHTML=
+    "✨ Your special surprise is here! ✨";
+
+  document.getElementById("letter").style.display="block";
+
+  for(let i=0;i<25;i++){
+    let sparkle=document.createElement("div");
+    sparkle.className="snow";
+    sparkle.innerHTML=["✨","💗","🌸","⭐"][i%4];
+    sparkle.style.left=Math.random()*100+"vw";
+    sparkle.style.top="40%";
+    sparkle.style.animationDuration="3s";
+    document.body.appendChild(sparkle);
+  }
+}
+
+</script>
+
+</body>
+</html>
